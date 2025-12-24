@@ -1,0 +1,23 @@
+requests
+datetime
+# Бібіліоткеки для відлагодження коду віддалено
+ptvsd 
+debugpy
+# Бібліотеки для рооти з зображеннями та відео
+# Обробка зображень та відео без GUI
+# opencv-python-headless==4.9.0.80 # Використовуйте потрібну версію
+# Headless версія для контейнера Azure
+opencv-python-headless
+
+# PyTorch (обов'язково для CPU-only) встановлюється окремо в Dockerfile.base.dockerfile перед ultralistics
+# torch==2.9.1
+# Ultralytics для YOLO
+ultralytics==8.3.235
+# Залежності для інференсу з ONNX:
+onnxruntime
+
+# Бібліотеки для інтеграції з Azure
+azure-storage-blob
+azure-storage-queue 
+azure-identity
+#azure-core

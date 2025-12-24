@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # 1. Сервіс для вашого Python-додатку
+  app:
+    # Збираємо образ з поточного Dockerfile
+    build: . 
+    container_name: shimg-container
+    
+    # Використовуємо ім'я сервісу 'azurite' для підключення
+    env_file:
+      - app.env
+    
+    # Залежність: чекаємо, поки Azurite запуститься
+    depends_on:
+      - azurite
+    
+    # Встановлюємо мережу
+    networks:
+      - azure-net
+    
+    # Якщо потрібно, виставляємо порти для налагодження
+    # ports:
+    #   - "8000:8000"
+
+  # 2. Сервіс для Azurite
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite
+    container_name: azurite-container
+    ports:
+      # Виставляємо порти, щоб Azurite був доступний з вашої Windows-машини
+      - "10000:10000" # Blob
+      - "10001:10001" # Queue
+    
+    # Зберігання даних Azurite на хост-машині (опціонально)
+    volumes:
+      - azurite_data:/data
+      
+    networks:
+      - azure-net
+
+# Визначення зовнішньої мережі та томів
+networks:
+  azure-net:
+    driver: bridge
+    
+volumes:
+  azurite_data:

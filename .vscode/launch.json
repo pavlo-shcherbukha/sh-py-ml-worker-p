@@ -1,0 +1,28 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: img_runner.py",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/img_runner.py",
+            "env": {
+                "Q_SRVC_CONNECT":"Enter connect string here to azurite",
+                "Q_TO_PROCESS": "video-to-processing",
+                "Q_PROCESSED": "video-processed",
+                "CONTAINER_VIDEO": "dacha-video",
+                "CONTAINER_DETECTED_IMG": "dacha-detected-img",
+                "YOLO_CONFIDENCE": "0.45",
+                "YOLO_IOU_THRESHOLD": "0.35",
+                "APP_LOG_LEVEL": "INFO"
+            },
+            "args": [
+                "test",
+
+            ]
+        },        
+    ]
+}
